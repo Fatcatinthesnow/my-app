@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Solaris Blocker",
+  "version": "1.0.0",
+  "description": "Blocks YouTube until today's Solaris study plan is done.",
+  "permissions": ["declarativeNetRequestWithHostAccess", "storage", "alarms"],
+  "host_permissions": ["*://*.youtube.com/*"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://localhost:5173/*", "https://solaris-quant.netlify.app/*"],
+      "js": ["solaris-status.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["blocked.html", "blocked.css", "blocked.js", "blocking.js"],
+      "matches": ["*://*.youtube.com/*"]
+    }
+  ]
+}
